@@ -1,0 +1,12 @@
+group: snullm-mmlu
+task:
+  - snullm-mmlu_stem
+  - snullm-mmlu_other
+  - snullm-mmlu_social_sciences
+  - snullm-mmlu_humanities
+aggregate_metric_list:
+  - metric: acc
+    weight_by_size: True
+metadata:
+  version: 2
+num_fewshot: 5

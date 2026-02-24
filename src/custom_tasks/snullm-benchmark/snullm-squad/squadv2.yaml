@@ -1,0 +1,2 @@
+task: snullm-squad
+class: !function task.SQuAD2

@@ -1,0 +1,13 @@
+group: snullm-benchmark-full-ko-except-math
+task:
+  # korean - for Pretrained Model Evaluation
+  - snullm-snu-ko-arc-easy
+  - snullm-snu-ko-arc-challenge
+  - snullm-snu-ko-winogrande
+  - snullm-snu-ko-lambada
+  - snullm-kobest_hellaswag
+  - snullm-kmmlu
+
+  # korean - for Post-trained Model Evaluation
+  - snullm-snu-ko-ifeval
+  # kr humaneval: currently not supported
