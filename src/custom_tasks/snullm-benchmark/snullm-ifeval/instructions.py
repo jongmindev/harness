@@ -24,7 +24,8 @@ from typing import Dict, Optional, Sequence, Union
 
 import langdetect
 
-from snullm.inference.tasks.ifeval import instructions_util
+# from snullm.inference.tasks.ifeval import instructions_util
+from lm_eval.tasks.ifeval import instructions_util
 
 
 

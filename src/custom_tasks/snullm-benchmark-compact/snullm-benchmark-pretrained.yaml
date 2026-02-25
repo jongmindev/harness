@@ -1,0 +1,19 @@
+group: snullm-benchmark-pretrained
+task:
+  # english - for Pretrained Model Evaluation
+  - snullm-hellaswag
+  - snullm-winogrande
+  - snullm-openbookqa
+  - snullm-arc_easy
+  - snullm-arc_challenge
+  - snullm-mmlu
+
+
+  # korean - for Pretrained Model Evaluation
+  - snullm-snu-ko-arc-easy
+  - snullm-snu-ko-arc-challenge
+  - snullm-snu-ko-winogrande
+  - snullm-snu-ko-lambada
+  - snullm-kobest_hellaswag
+  - snullm-kmmlu
+

@@ -1,0 +1,13 @@
+group: snullm-benchmark-full-en-except-math
+task:
+  # english - for Pretrained Model Evaluation
+  - snullm-hellaswag
+  - snullm-winogrande
+  - snullm-openbookqa
+  - snullm-arc_easy
+  - snullm-arc_challenge
+  - snullm-mmlu
+
+  # english - for Post-trained Model Evaluation
+  - snullm-ifeval
+  # humaneval: currently not supported

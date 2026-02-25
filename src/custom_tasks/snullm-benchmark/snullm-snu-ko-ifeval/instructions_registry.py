@@ -15,8 +15,11 @@
 """Registry of all instructions."""
 
 # from lm_eval.tasks.snu_ifeval import instructions
-import importlib
-instructions = importlib.import_module("snullm.inference.tasks.snullm-benchmark.snullm-snu-ko-ifeval.instructions")
+# import importlib
+# instructions = importlib.import_module("snullm.inference.tasks.snullm-benchmark.snullm-snu-ko-ifeval.instructions")
+import os, sys
+sys.path.insert(0, os.path.dirname(__file__))
+import instructions
 
 
 _KEYWORD = "keywords:"

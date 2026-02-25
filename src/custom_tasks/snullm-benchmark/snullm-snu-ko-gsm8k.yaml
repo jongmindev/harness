@@ -20,7 +20,7 @@ metric_list:
       - "(?s).*#### "
       - "\\.$"
 generation_kwargs:
-  until:_
+  until:
     - "문제:"
     - "</s>"
     - "<|im_end|>"

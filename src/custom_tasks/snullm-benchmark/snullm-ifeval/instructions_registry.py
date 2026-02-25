@@ -14,7 +14,8 @@
 
 """Registry of all instructions."""
 
-from snullm.inference.tasks.ifeval import instructions
+# from snullm.inference.tasks.ifeval import instructions
+from lm_eval.tasks.ifeval import instructions
 
 _KEYWORD = "keywords:"
 

@@ -20,8 +20,10 @@ from math import exp
 import datasets
 from packaging import version
 
-from snullm.inference.api.instance import Instance
-from snullm.inference.api.task import ConfigurableTask
+# from snullm.inference.api.instance import Instance
+# from snullm.inference.api.task import ConfigurableTask
+from lm_eval.api.instance import Instance
+from lm_eval.api.task import ConfigurableTask
 import evaluate
 
 

@@ -1,0 +1,3 @@
+dataset_name: Environmental-Science
+include: _default_snullm-kmmlu_yaml
+task: snullm-kmmlu_default_environmental_science
