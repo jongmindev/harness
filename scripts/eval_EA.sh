@@ -10,7 +10,7 @@
 #SBATCH --output=logs/%x/%j.log
 #SBATCH --error=logs/%x/%j.err
 
-PROJ_DIR="/home/s1/jongmin/core/evaluation/harness"
+PROJ_DIR="$HOME/core/evaluation/harness"
 cd $PROJ_DIR
 
 export NPROC_PER_NODE=$SLURM_GPUS_ON_NODE
