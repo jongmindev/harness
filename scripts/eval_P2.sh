@@ -1,14 +1,13 @@
 #!/bin/bash
-#SBATCH --job-name=eval
+#SBATCH --job-name=eval_2
 #SBATCH --nodes=1
 #SBATCH --ntasks-per-node=1
 #SBATCH --gres=gpu:1
 #SBATCH --cpus-per-task=32
-#SBATCH --mem=35GB
-#SBATCH --time=infinite
-#SBATCH --partition=EA
+#SBATCH --mem=100GB
+#SBATCH --time=12:00:00
+#SBATCH --partition=P2
 #SBATCH --output=logs/%x/%j.log
-#SBATCH --error=logs/%x/%j.err
 
 PROJ_DIR="$HOME/core/evaluation/harness"
 cd $PROJ_DIR
@@ -22,6 +21,8 @@ export NCCL_P2P_DISABLE=1
 export PYTORCH_ALLOC_CONF=expandable_segments:True
 export VLLM_WORKER_MULTIPROC_METHOD=spawn
 export NCCL_DEBUG=WARN
+
+export HF_HUB_OFFLINE=1         # HF HUB 연결하지 않고 cache 사용 (offline mode)
 
 echo "=============================================================="
 echo " SLURM JOB INFORMATION"
@@ -56,7 +57,7 @@ MODEL_ARGS_VLLM="\
 pretrained=$MODEL_TO_EVAL,\
 tensor_parallel_size=$TP,\
 data_parallel_size=$DP,\
-gpu_memory_utilization=0.90,\
+gpu_memory_utilization=0.6,\
 max_model_len=4096,\
 trust_remote_code=True,\
 dtype=bfloat16,\
@@ -109,13 +110,13 @@ run_job_math () {
 run_job_others() {
     local tasks="$1"
     local system_instruction="$2"
-    local batch_size=2
+    local batch_size="auto"
     local model_args_vllm="\
 pretrained=$MODEL_TO_EVAL,\
 tensor_parallel_size=$TP,\
 data_parallel_size=$DP,\
 gpu_memory_utilization=0.6,\
-max_model_len=2048,\
+max_model_len=4096,\
 trust_remote_code=True,\
 dtype=bfloat16,\
 enforce_eager=False"
@@ -153,16 +154,16 @@ enforce_eager=False"
 
 tasks="snullm-benchmark-full-en-except-math"
 system_instruction="You are Thunder-LLM, developed by the SNU Thunder Laboratory, a helpful and kind assistant that provides accurate information."
-run_job_others $tasks $system_instruction
+run_job_others "$tasks" "$system_instruction"
 
 tasks="snullm-benchmark-full-ko-except-math"
 system_instruction="당신은 SNU thunder(천둥) 연구실에서 개발한 Thunder-LLM으로서, 정확한 정보를 제공하는 유용하고 친절한 도우미입니다."
-run_job_others $tasks $system_instruction
+run_job_others "$tasks" "$system_instruction"
 
 tasks="snullm-gsm8k"
 system_instruction="You are an expert, precise, and patient mathematical assistant. Think carefully and reason through the following math problem to arrive at the answer. Write your answer as a number following 'The answer is'. Let's think step by step."
-run_job_math $tasks $system_instruction
+run_job_math "$tasks" "$system_instruction"
 
 tasks="snullm-snu-ko-gsm8k"
 system_instruction="당신은 수학을 잘하고 정확하며 인내심 있는 전문적인 도우미입니다. 다음 수학 문제를 주의 깊게 생각하고 추론하여 답을 도출하세요. 답은 #### 뒤에 숫자로 쓰세요. 단계별로 생각해 봅시다."
-run_job_math $tasks $system_instruction
+run_job_math "$tasks" "$system_instruction"
