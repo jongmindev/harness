@@ -13,6 +13,7 @@ uv run lm-eval run --help           # 도움말
 
 ## Try 1: snullm 설치 (기각)
 ``` bash
+# Invalid. Do not run this.
 uv pip install /home/s1/jongmin/snu-llm
 uv pip install deepspeed
 uv pip install transformer_engine
@@ -25,9 +26,9 @@ uv pip install transformer_engine
 - utils python script 에서 snullm 관련 import 수정.
     - lm-eval 로 단순 수정    
 - 위에 설치했었던 패키지 제거
-```bash
-uv pip uninstall snullm deepspeed transformer-engine
-```
+    ```bash
+    uv pip uninstall snullm deepspeed transformer-engine
+    ```
 - 가져온 snullm task 폴더를 lm-eval 명령어 실행할 때 인자로 전달
     ```bash
     uv run lm-eval run \
@@ -35,5 +36,25 @@ uv pip uninstall snullm deepspeed transformer-engine
         ...
     ```
 
+# Usage
 
+- single run
+    ```bash
+    cd scripts
 
+    # local saved model
+    sbatch run_{partition}.sh {model_ckpt_path}
+
+    # hf repo model
+    sbatch run_{partition}.sh {model_id} --ignore
+    ```
+- multiple runs
+    ```bash
+    cd scripts
+
+    # Usage:
+    bash submit_all_ckpts.sh <partition> <root_dir>
+
+    # Example:
+    bash submit_all_ckpts.sh P2 /shared/s1/models
+    ```
