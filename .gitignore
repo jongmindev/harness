@@ -16,3 +16,8 @@ wheels/
 # results
 results/*
 results_old/*
+
+# temporary
+tmp*/
+torchinductor_*/
+
